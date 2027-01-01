@@ -75,7 +75,7 @@ jobs:
         run: docker exec -i "${{ job.services.db.id }}" bash < db/init/20_roles_and_databases.sh
 
       # Dockerfile(python:3.12-slim)と同じPythonのバージョンにする
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.12"
           enable-cache: true
@@ -118,7 +118,7 @@ jobs:
           persist-credentials: false
 
       # ホストと同じバージョンに固定する。ホストのFlutterを上げたら、ここも同じPRで上げる
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
           flutter-version: 3.47.0
